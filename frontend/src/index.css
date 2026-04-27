@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body, #root {
+    min-height: 100%;
+  }
+  body {
+    background:
+      radial-gradient(1200px 600px at 12% -10%, rgba(124,140,255,0.18), transparent 60%),
+      radial-gradient(900px 500px at 90% 0%, rgba(91,109,255,0.12), transparent 60%),
+      radial-gradient(700px 600px at 50% 110%, rgba(124,140,255,0.10), transparent 60%),
+      #05071a;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-ink-900/60 backdrop-blur-xl border border-white/5;
+  }
+  .card {
+    @apply rounded-2xl glass shadow-soft;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl
+           bg-accent-500 hover:bg-accent-600 text-white font-medium
+           transition-all duration-200 shadow-glow
+           disabled:opacity-50 disabled:cursor-not-allowed disabled:shadow-none;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl
+           bg-white/5 hover:bg-white/10 text-ink-100 font-medium border border-white/10
+           transition-colors duration-200;
+  }
+  .pill {
+    @apply inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium;
+  }
+  .pill-match {
+    @apply pill bg-emerald-500/15 text-emerald-300 border border-emerald-500/20;
+  }
+  .pill-miss {
+    @apply pill bg-amber-500/10 text-amber-200/80 border border-amber-500/20;
+  }
+  .pill-meta {
+    @apply pill bg-white/5 text-ink-200 border border-white/10;
+  }
+  .skeleton {
+    background: linear-gradient(90deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.10) 50%, rgba(255,255,255,0.04) 100%);
+    background-size: 800px 100%;
+    @apply animate-shimmer rounded;
+  }
+}
+
+.gradient-text {
+  background: linear-gradient(120deg, #c7cfdf 0%, #ffffff 30%, #7c8cff 60%, #ffffff 100%);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradientPan 12s ease infinite;
+}
+
+.caret::after {
+  content: "▍";
+  margin-left: 2px;
+  color: #7c8cff;
+  animation: caret 1s steps(2) infinite;
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: rgba(124,140,255,0.18);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover { background: rgba(124,140,255,0.32); }
